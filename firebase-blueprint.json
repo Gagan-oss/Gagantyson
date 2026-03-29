@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A customer inquiry or lead capture.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who made the inquiry." },
+        "name": { "type": "string", "description": "The name of the customer." },
+        "email": { "type": "string", "description": "The email of the customer." },
+        "whatsapp": { "type": "string", "description": "The WhatsApp number of the customer." },
+        "service": { "type": "string", "description": "The service they are interested in." },
+        "message": { "type": "string", "description": "The inquiry message." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the inquiry was created." }
+      },
+      "required": ["name", "email", "service", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "A user's profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique identifier for the user." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "email": { "type": "string", "description": "The user's email address." },
+        "photoURL": { "type": "string", "description": "The user's profile photo URL." },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "The user's role." }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Collection of customer inquiries."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Collection of user profiles."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Gagan Portfolio - Design & AI Automation",
+  "description": "I help businesses get more customers with high-converting designs and AI automation systems.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
